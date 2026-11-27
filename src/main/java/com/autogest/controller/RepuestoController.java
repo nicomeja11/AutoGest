@@ -153,7 +153,9 @@ public class RepuestoController {
         return Map.of("mensaje", "Repuesto eliminado correctamente");
     }
 
-    // CONSULTAR REPUESTOS CON STOCK BAJO
+    // R3: Subconsulta correlacionada que suma las cantidades de
+    // repuestos utilizadas en las órdenes de trabajo.
+    // Permite identificar los repuestos cuyo inventario está bajo.
     @GetMapping("/stock-bajo")
     public Object consultarStockBajo() {
 

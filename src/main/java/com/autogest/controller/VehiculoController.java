@@ -151,7 +151,10 @@ public class VehiculoController {
         return Map.of("mensaje", "Vehiculo eliminado correctamente");
     }
 
-    // CONSULTAR VEHICULOS DE UN CLIENTE Y SUS ORDENES
+    // R3: Subconsulta correlacionada que cuenta las órdenes
+    // de trabajo asociadas a cada vehículo del cliente consultado.
+    // Permite obtener el número de órdenes sin realizar consultas
+    // adicionales desde el frontend.
     @GetMapping("/cliente/{idCliente}/resumen")
     public Object consultarVehiculosCliente(
             @PathVariable int idCliente) {
