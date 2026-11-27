@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGest | Gestión de Taller</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>🚗</span>
+                <h2>AutoGest</h2>
+            </div>
+
+            <p class="menu-title">MENÚ PRINCIPAL</p>
+
+            <nav>
+                <button class="nav-btn active" data-section="inicio">🏠 Inicio</button>
+                <button class="nav-btn" data-section="clientes">👥 Clientes</button>
+                <button class="nav-btn" data-section="vehiculos">🚘 Vehículos</button>
+                <button class="nav-btn" data-section="mecanicos">🔧 Mecánicos</button>
+                <button class="nav-btn" data-section="servicios">🛠️ Servicios</button>
+                <button class="nav-btn" data-section="repuestos">📦 Repuestos</button>
+                <button class="nav-btn" data-section="ordenes">📋 Órdenes de trabajo</button>
+                <button class="nav-btn" data-section="pagos">💳 Historial de pagos</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                Sistema de gestión<br>
+                <strong>AutoGest © 2026</strong>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="page-title">Panel principal</h1>
+                    <p>Bienvenido al sistema de gestión del taller</p>
+                </div>
+                <div class="user-info">
+                    <span>🔧</span>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>AutoGest</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SECCION INICIO -->
+            <section id="inicio" class="content-section active">
+
+                <div class="welcome">
+                    <h2>¡Bienvenido a AutoGest!</h2>
+                    <p>Administra los procesos de tu taller automotriz desde un solo lugar.</p>
+                </div>
+
+                <h3 class="section-heading">Resumen del sistema</h3>
+
+                <div class="dashboard-cards">
+
+                    <div class="stat-card">
+                        <span>👥</span>
+                        <p>Clientes registrados</p>
+                        <h2 id="total-clientes">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🚘</span>
+                        <p>Vehículos registrados</p>
+                        <h2 id="total-vehiculos">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🔧</span>
+                        <p>Mecánicos registrados</p>
+                        <h2 id="total-mecanicos">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>📋</span>
+                        <p>Órdenes de trabajo</p>
+                        <h2 id="total-ordenes">--</h2>
+                    </div>
+
+                </div>
+
+                <div class="info-panel">
+                    <h3>Gestión del taller</h3>
+                    <p>
+                        Utiliza el menú lateral para administrar clientes,
+                        vehículos, mecánicos, servicios, repuestos,
+                        órdenes de trabajo y pagos.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- SECCIONES DE GESTION -->
+
+            <section id="clientes" class="content-section">
+                <h2>Gestión de clientes</h2>
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Clientes registrados</h3>
+
+                        <div>
+                            <button class="btn-primary" onclick="mostrarFormularioCliente()">
+                                + Nuevo cliente
+                            </button>
+
+                            <button class="btn-secondary" onclick="cargarClientes()">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE REGISTRO -->
+                    <div id="formulario-cliente" class="form-container" style="display: none;">
+
+                        <h3 id="titulo-form-cliente">Registrar nuevo cliente</h3>
+
+                        <form id="form-cliente">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Nombre</label>
+                                    <input type="text" id="nombre" required maxlength="100">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Apellido</label>
+                                    <input type="text" id="apellido" required maxlength="100">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Documento</label>
+                                    <input type="text" id="documento" required maxlength="20">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <input type="text" id="telefono" required maxlength="20">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Correo electrónico</label>
+                                    <input type="email" id="email" required maxlength="100">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Dirección</label>
+                                    <input type="text" id="direccion" required maxlength="150">
+                                </div>
+
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-primary" id="btn-guardar-cliente">
+                                    Guardar cliente
+                                </button>
+
+                                <button type="button" class="btn-secondary" onclick="ocultarFormularioCliente()">
+                                    Cancelar
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLA DE CLIENTES -->
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Apellido</th>
+                                    <th>Documento</th>
+                                    <th>Teléfono</th>
+                                    <th>Email</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-clientes"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+
+
+
+            <section id="vehiculos" class="content-section">
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Vehículos registrados</h3>
+
+                        <div>
+                            <button class="btn-primary" onclick="mostrarFormularioVehiculo()">
+                                + Nuevo vehículo
+                            </button>
+
+                            <button class="btn-secondary" onclick="cargarVehiculos()">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE VEHICULOS -->
+                    <div id="formulario-vehiculo" class="form-container" style="display: none;">
+
+                        <h3 id="titulo-form-vehiculo">
+                            Registrar nuevo vehículo
+                        </h3>
+
+                        <form id="form-vehiculo">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Cliente propietario</label>
+                                    <select id="id_cliente" required>
+                                        <option value="">
+                                            Selecciona un cliente
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Placa</label>
+                                    <input type="text" id="placa" maxlength="10" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Marca</label>
+                                    <input type="text" id="marca" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Modelo</label>
+                                    <input type="text" id="modelo" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Año</label>
+                                    <input type="number" id="anio" min="1901" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Color</label>
+                                    <input type="text" id="color" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Kilometraje</label>
+                                    <input type="number" id="kilometraje" min="0" required>
+                                </div>
+
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-primary" id="btn-guardar-vehiculo">
+                                    Guardar vehículo
+                                </button>
+
+                                <button type="button" class="btn-secondary" onclick="ocultarFormularioVehiculo()">
+                                    Cancelar
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLA DE VEHICULOS -->
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Placa</th>
+                                    <th>Marca</th>
+                                    <th>Modelo</th>
+                                    <th>Año</th>
+                                    <th>Color</th>
+                                    <th>Kilometraje</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-vehiculos"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section id="mecanicos" class="content-section">
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Mecánicos registrados</h3>
+
+                        <div>
+                            <button class="btn-primary" onclick="mostrarFormularioMecanico()">
+                                + Nuevo mecánico
+                            </button>
+
+                            <button class="btn-secondary" onclick="cargarMecanicos()">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE MECANICOS -->
+                    <div id="formulario-mecanico" class="form-container" style="display: none;">
+
+                        <h3 id="titulo-form-mecanico">
+                            Registrar nuevo mecánico
+                        </h3>
+
+                        <form id="form-mecanico">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Nombre</label>
+                                    <input type="text" id="nombre-mecanico" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Apellido</label>
+                                    <input type="text" id="apellido-mecanico" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Documento</label>
+                                    <input type="text" id="documento-mecanico" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <input type="text" id="telefono-mecanico" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Correo electrónico</label>
+                                    <input type="email" id="email-mecanico" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Fecha de contratación</label>
+                                    <input type="date" id="fecha-contratacion" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    <select id="estado-mecanico" required>
+                                        <option value="ACTIVO">ACTIVO</option>
+                                        <option value="INACTIVO">INACTIVO</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="form-buttons">
+
+                                <button type="submit" class="btn-primary" id="btn-guardar-mecanico">
+                                    Guardar mecánico
+                                </button>
+
+                                <button type="button" class="btn-secondary" onclick="ocultarFormularioMecanico()">
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLA DE MECANICOS -->
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Apellido</th>
+                                    <th>Documento</th>
+                                    <th>Teléfono</th>
+                                    <th>Email</th>
+                                    <th>Contratación</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-mecanicos"></tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section id="servicios" class="content-section">
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Servicios registrados</h3>
+
+                        <div>
+                            <button class="btn-primary" onclick="mostrarFormularioServicio()">
+                                + Nuevo servicio
+                            </button>
+
+                            <button class="btn-secondary" onclick="cargarServicios()">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE SERVICIOS -->
+                    <div id="formulario-servicio" class="form-container" style="display: none;">
+
+                        <h3 id="titulo-form-servicio">
+                            Registrar nuevo servicio
+                        </h3>
+
+                        <form id="form-servicio">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Nombre</label>
+                                    <input type="text" id="nombre-servicio" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Descripción</label>
+                                    <input type="text" id="descripcion-servicio" maxlength="200" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Precio base</label>
+                                    <input type="number" id="precio-base" min="0" step="0.01" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Duración estimada (minutos)</label>
+                                    <input type="number" id="duracion-estimada" min="1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    <select id="estado-servicio" required>
+                                        <option value="true">ACTIVO</option>
+                                        <option value="false">INACTIVO</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="form-buttons">
+
+                                <button type="submit" class="btn-primary" id="btn-guardar-servicio">
+                                    Guardar servicio
+                                </button>
+
+                                <button type="button" class="btn-secondary" onclick="ocultarFormularioServicio()">
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLA DE SERVICIOS -->
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th>Precio base</th>
+                                    <th>Duración (min)</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-servicios"></tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section id="repuestos" class="content-section">
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Repuestos registrados</h3>
+
+                        <div>
+                            <button class="btn-primary" onclick="mostrarFormularioRepuesto()">
+                                + Nuevo repuesto
+                            </button>
+
+                            <button class="btn-secondary" onclick="cargarRepuestos()">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE REPUESTOS -->
+                    <div id="formulario-repuesto" class="form-container" style="display: none;">
+
+                        <h3 id="titulo-form-repuesto">
+                            Registrar nuevo repuesto
+                        </h3>
+
+                        <form id="form-repuesto">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Nombre</label>
+                                    <input type="text" id="nombre-repuesto" maxlength="100" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Referencia</label>
+                                    <input type="text" id="referencia-repuesto" maxlength="50" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Descripción</label>
+                                    <input type="text" id="descripcion-repuesto" maxlength="200" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Precio unitario</label>
+                                    <input type="number" id="precio-unitario" min="0" step="0.01" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Stock disponible</label>
+                                    <input type="number" id="stock-repuesto" min="0" step="1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Stock mínimo</label>
+                                    <input type="number" id="stock-minimo" min="0" step="1" required>
+                                </div>
+
+                            </div>
+
+                            <div class="form-buttons">
+
+                                <button type="submit" class="btn-primary" id="btn-guardar-repuesto">
+                                    Guardar repuesto
+                                </button>
+
+                                <button type="button" class="btn-secondary" onclick="ocultarFormularioRepuesto()">
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLA DE REPUESTOS -->
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Referencia</th>
+                                    <th>Descripción</th>
+                                    <th>Precio unitario</th>
+                                    <th>Stock</th>
+                                    <th>Stock mínimo</th>
+                                    <th>Estado del stock</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-repuestos"></tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section id="ordenes" class="content-section">
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Órdenes de trabajo</h3>
+
+                        <div>
+                            <button class="btn-primary" onclick="mostrarFormularioOrden()">
+                                + Nueva orden
+                            </button>
+
+                            <button class="btn-secondary" onclick="cargarOrdenes()">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE NUEVA ORDEN -->
+                    <div id="formulario-orden" class="form-container" style="display: none;">
+
+                        <h3>Registrar nueva orden de trabajo</h3>
+
+                        <form id="form-orden">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Vehículo</label>
+                                    <select id="vehiculo-orden" required>
+                                        <option value="">
+                                            Selecciona un vehículo
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mecánico responsable</label>
+                                    <select id="mecanico-orden" required>
+                                        <option value="">
+                                            Selecciona un mecánico
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Descripción del problema</label>
+                                    <textarea id="descripcion-problema" rows="3" required></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="form-buttons">
+
+                                <button type="submit" class="btn-primary">
+                                    Registrar orden
+                                </button>
+
+                                <button type="button" class="btn-secondary" onclick="ocultarFormularioOrden()">
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLA DE ORDENES -->
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Vehículo</th>
+                                    <th>Mecánico</th>
+                                    <th>Fecha de ingreso</th>
+                                    <th>Estado</th>
+                                    <th>Costo estimado</th>
+                                    <th>Costo final</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-ordenes"></tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VENTANA PARA GESTIONAR UNA ORDEN -->
+                <div id="gestion-orden" class="form-container" style="display: none;">
+
+                    <h3>Gestionar orden de trabajo</h3>
+
+                    <p>
+                        Número de orden:
+                        <strong id="numero-orden-gestion"></strong>
+                    </p>
+
+                    <p>
+                        Estado:
+                        <strong id="estado-orden-gestion"></strong>
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Servicio</label>
+                            <select id="servicio-orden">
+                                <option value="">Selecciona un servicio</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cantidad</label>
+                            <input type="number" id="cantidad-servicio" min="1" value="1">
+                        </div>
+
+                    </div>
+
+                    <button class="btn-primary" onclick="agregarServicioOrden()">
+                        Agregar servicio
+                    </button>
+
+                    <hr>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Repuesto</label>
+                            <select id="repuesto-orden">
+                                <option value="">Selecciona un repuesto</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cantidad</label>
+                            <input type="number" id="cantidad-repuesto" min="1" value="1">
+                        </div>
+
+                    </div>
+
+                    <button class="btn-primary" onclick="agregarRepuestoOrden()">
+                        Agregar repuesto
+                    </button>
+
+                    <hr>
+
+                    <div class="form-buttons">
+
+                        <button class="btn-primary" id="btn-iniciar-orden" onclick="iniciarOrden()">
+                            Iniciar reparación
+                        </button>
+
+                        <button class="btn-primary" id="btn-finalizar-orden" onclick="finalizarOrden()">
+                            Finalizar reparación
+                        </button>
+
+                        <button class="btn-secondary" onclick="cerrarGestionOrden()">
+                            Cerrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <section id="pagos" class="content-section">
+
+                <div class="table-container">
+
+                    <div class="table-header">
+                        <h3>Historial de pagos</h3>
+
+                        <button class="btn-secondary" onclick="cargarPagos()">
+                            Actualizar
+                        </button>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Pago</th>
+                                    <th>Orden</th>
+                                    <th>Cliente</th>
+                                    <th>Vehículo</th>
+                                    <th>Fecha</th>
+                                    <th>Monto</th>
+                                    <th>Método</th>
+                                    <th>Referencia</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-pagos"></tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container" style="margin-top: 25px;">
+
+                    <div class="table-header">
+                        <h3>Registrar pago</h3>
+                    </div>
+
+                    <form id="form-pago">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Orden finalizada</label>
+                                <select id="orden-pago" required>
+                                    <option value="">
+                                        Selecciona una orden
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Método de pago</label>
+                                <select id="metodo-pago" required>
+                                    <option value="">Selecciona un método</option>
+                                    <option value="EFECTIVO">Efectivo</option>
+                                    <option value="TRANSFERENCIA">Transferencia</option>
+                                    <option value="TARJETA">Tarjeta</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Referencia (opcional)</label>
+                                <input type="text" id="referencia-pago" maxlength="100">
+                            </div>
+
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">
+                                Registrar pago completo
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
