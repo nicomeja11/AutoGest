@@ -444,6 +444,10 @@ ALTER SEQUENCE public.vehiculos_id_vehiculo_seq OWNED BY public.vehiculos.id_veh
 --
 -- Name: vista_historial_pagos; Type: VIEW; Schema: public; Owner: postgres
 --
+-- R4: Vista del historial de pagos.
+-- Relaciona los pagos con las órdenes de trabajo,
+-- los vehículos y los clientes correspondientes.
+-- Se utiliza desde el endpoint GET /api/ordenes/historial-pagos.
 
 CREATE VIEW public.vista_historial_pagos AS
  SELECT p.id_pago,
@@ -470,6 +474,10 @@ ALTER VIEW public.vista_historial_pagos OWNER TO postgres;
 --
 -- Name: vista_ordenes_detalladas; Type: VIEW; Schema: public; Owner: postgres
 --
+-- R4: Vista de órdenes de trabajo detalladas.
+-- Combina la información de las órdenes con los vehículos,
+-- los clientes y los mecánicos relacionados.
+-- Se utiliza desde el endpoint GET /api/ordenes/detalladas.
 
 CREATE VIEW public.vista_ordenes_detalladas AS
  SELECT ot.id_orden,
