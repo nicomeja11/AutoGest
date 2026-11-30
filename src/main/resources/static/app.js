@@ -1,5 +1,5 @@
 
-const API_URL = "/api/clientes";
+const API_URL = "/api";
 
 // NAVEGACION ENTRE SECCIONES
 const botones = document.querySelectorAll(".nav-btn");
